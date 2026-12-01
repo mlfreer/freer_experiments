@@ -529,12 +529,12 @@
                                         </div>
 
                                         <p>
-                                            Your
+                                            If you own the lottery ticket at the end of Part 2, your
                                             <strong
                                                 >lottery ticket earnings</strong
                                             >
                                             equal the <strong>sum</strong> of
-                                            both lottery outcomes. For example:
+                                            the outcomes of Lottery 1 and Lottery 2. For example:
                                         </p>
                                         <ul>
                                             <li>
@@ -740,8 +740,9 @@
                                             📌 <strong>Note:</strong> If you do
                                             not buy the option today, you cannot
                                             purchase the lottery ticket in Part
-                                            2. Your total payment covers both
-                                            today's and Part 2's decisions.
+                                            2. If you buy the option and later purchase the lottery ticket, you pay both prices: the option price plus the purchase
+                                            price. If you buy the option but do not purchase the lottery ticket, you pay only the
+                                            option price.
                                         </div>
                                         {% endif %} {% if participant.treatment
                                         == 3 %}
@@ -783,10 +784,8 @@
                                                         refund),</em
                                                     >
                                                     you receive the lottery
-                                                    ticket earnings. However,
-                                                    you have then already paid
-                                                    the lottery ticket purchase
-                                                    price.
+                                                    ticket earnings. In total, you have paid
+                                                    the purchase price.
                                                 </div>
                                             </div>
                                             <div class="timeline-item">
@@ -801,9 +800,8 @@
                                                     amount back, but you do
                                                     <i>not</i> receive any
                                                     lottery ticket earnings.
-                                                    However, you have then
-                                                    already paid the lottery
-                                                    ticket purchase price.
+                                                    In total, you have paid the purchase price minus the refund
+                                                    amount.
                                                 </div>
                                             </div>
                                         </div>
@@ -1219,6 +1217,12 @@
                                             receive your bonus payment depending
                                             on your decision and based on the
                                             payment rule described above.
+                                            {% if participant.treatment > 1 %}
+                                            Only this one combination counts for your bonus payment.
+                                            {% else %}
+                                            Only this
+                                            one purchase price counts for your bonus payment.
+                                            {% endif %}
                                         </p>
                                         {% if participant.treatment > 1 %}
                                         <p>
