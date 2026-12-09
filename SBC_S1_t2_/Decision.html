@@ -465,6 +465,42 @@
                     </span>
                 </div>
 
+                {% if participant.treatment == 1%}
+                <div class="bonus-box">
+                    <div class="bonus-title">
+                        💰 If the computer selects this combination for your bonus payment
+                    </div>
+
+                    <div class="bonus-scenario owns">
+                        <span class="scenario-pill owns-pill">✓  If you purchase the lottery ticket</span>
+                        <div class="scenario-text">
+                            At the end of Part 2, you receive ticket earnings from both lotteries:
+                            <div class="earn-row">
+                                <span class="earn-label">Lottery 1</span>
+                                {% if player.random_draw_1 == 1 %}
+                                    <span class="lottery-amount">&pound;{{ session.config.A_BAR }}</span>, and
+                                {% else %}
+                                    <span class="lottery-amount">&pound;{{ x_draw }}</span>, and
+                                {% endif %}
+                            </div>
+                            <div class="earn-row">
+                                <span class="earn-label">Lottery 2</span>
+                                <span class="lottery-amount">&pound;{{ session.config.A_BAR }}</span>
+                                <span class="earn-or">or</span>
+                                <span class="lottery-amount">&pound;0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bonus-scenario not-owns">
+                        <span class="scenario-pill not-owns-pill">✗ If you do not purchase the lottery ticket</span>
+                        <div class="scenario-text">
+                            You receive <strong>no</strong> ticket earnings from Lottery 1 or Lottery 2.
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
                 {% if participant.treatment == 2 %}
                 <div class="bonus-box">
                     <div class="bonus-title">

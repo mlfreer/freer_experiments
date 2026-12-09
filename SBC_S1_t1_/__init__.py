@@ -419,7 +419,11 @@ class CompletionPage(Page):
 
 class Comments(Page):
     form_model = "player"
-    form_fields = ["pilot_comments", "strategy", "others_strategy"]
+    form_fields = [
+        "pilot_comments",
+        "strategy",
+#        "others_strategy"
+    ]
 
     @staticmethod
     def is_displayed(player: Player):

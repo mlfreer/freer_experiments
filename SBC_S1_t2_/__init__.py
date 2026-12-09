@@ -859,7 +859,7 @@ class SurveyReflection(Page):
     form_fields = [
         "pilot_comments",
         "strategy",
-        "others_strategy",
+#        "others_strategy",
         "risk",
         "time",
         "complexity",
