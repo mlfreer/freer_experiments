@@ -401,12 +401,12 @@
                             <p>
                                 For Part 1, you have earned
                                 <strong
-                                    >{{ session.config.participation_fee
+                                    >{{ session.config.participation_fee_t1|cu
                                     }}</strong
                                 >. For today's Part 2, you will earn an
                                 additional payment of
                                 <strong
-                                    >{{ session.config.participation_fee
+                                    >{{ session.config.participation_fee_t2|cu
                                     }}</strong
                                 >. In addition, you can earn a
                                 <em
@@ -748,14 +748,17 @@
                                             on the ticket &mdash; but before
                                             learning Lottery 2's outcome.
                                         </p>
-
                                         <div class="note-box">
                                             &#128204; <strong>Note:</strong> If
                                             you did not buy the option in Part
                                             1, you cannot purchase the lottery
-                                            ticket today. Your total payment
-                                            covers both Part 1's and today's
-                                            decisions.
+                                            ticket today. If you bought the option
+                                            and purchase the lottery ticket today,
+                                            you pay both prices: the option price
+                                            plus the purchase price. If you bought
+                                            the option but do not purchase the
+                                            lottery ticket, you pay only the
+                                            option price.
                                         </div>
                                         {% endif %} {% if participant.treatment
                                         == 3 %}

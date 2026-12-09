@@ -97,7 +97,7 @@ class Player(BasePlayer):
     treatment = models.IntegerField()
 
     # survey questions:
-    pilot_comments = models.StringField()
+    pilot_comments = models.StringField(blank=True)
     strategy = models.StringField()
     others_strategy = models.StringField()
 
@@ -416,14 +416,9 @@ class CompletionPage(Page):
 # ----------------------------------------------------------------------------
 # SURVEY
 # -----------------------------------------------------------------------------
-
 class Comments(Page):
     form_model = "player"
-    form_fields = [
-        "pilot_comments",
-        "strategy",
-#        "others_strategy"
-    ]
+    form_fields = ["pilot_comments"]
 
     @staticmethod
     def is_displayed(player: Player):

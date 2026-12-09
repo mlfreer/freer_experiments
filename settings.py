@@ -35,6 +35,7 @@ SESSION_CONFIGS = [
         num_demo_participants=1,
         treatment=0,
         app_sequence=["SBC_consent_t2", "SBC_S1_t2_"],
+        participation_fee=2.00,
     ),
 ]
 
@@ -51,7 +52,9 @@ DEBUG = False
 
 SESSION_CONFIG_DEFAULTS = dict(
     real_world_currency_per_point=1.00,
-    participation_fee=2.00,
+    participation_fee=2.50,
+    participation_fee_t1=2.50,
+    participation_fee_t2=2.00,
     min_pay=1,
     max_pay=26,
     A_BAR=8,
@@ -59,7 +62,7 @@ SESSION_CONFIG_DEFAULTS = dict(
     doc="",
     completion_url="https://app.prolific.com/submissions/complete?cc=C12WW8N0",
     completion_url1="https://app.prolific.com/submissions/complete?cc=C1MTFOLG",
-    selected_for_payment=10,  # the probability that subject is selected for payment
+    selected_for_payment=20,  # the probability that subject is selected for payment
     overwrite_decision=2,  # decision in t=1 is over-written
 )
 

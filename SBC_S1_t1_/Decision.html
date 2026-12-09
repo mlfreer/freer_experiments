@@ -478,7 +478,7 @@
                 {% if participant.treatment > -1 %}
                 <div class="bonus-box">
                     <div class="bonus-title">
-                        💰 If the computer selects this combination for your bonus payment
+                        💰 If the computer selects this {% if participant.treatment == 0 %}purchase price{% else %}combination{% endif %} for your bonus payment
                     </div>
 
                     <div class="bonus-scenario owns">

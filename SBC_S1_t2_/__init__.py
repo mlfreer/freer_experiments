@@ -94,7 +94,7 @@ class Player(BasePlayer):
     decision_overwritten = models.BooleanField(default=False)
 
     # survey questions:
-    pilot_comments = models.StringField()
+    pilot_comments = models.StringField(blank=True)
     strategy = models.StringField()
     others_strategy = models.StringField()
 
@@ -277,7 +277,7 @@ def compute_payoff(player: Player):
 
             # checking whether the decision is overridden:
             purchased_t1 = p.purchase_t1
-            random_draw = random.randint(0, 100)
+            random_draw = random.randint(0, 99)
             if (random_draw < overwrite_decision) and (participant.treatment > 1):
                 purchased_t1 = True
                 player.decision_overwritten = True
@@ -339,7 +339,7 @@ def compute_payoff(player: Player):
                     player.earnings = endowment
 
             # checking whether the player is to get paid:
-            random_draw = random.randint(0, 100)
+            random_draw = random.randint(0, 99)
             print(random_draw, payment_prob)
             if (
                 random_draw >= payment_prob
@@ -673,7 +673,7 @@ class Survey(Page):
             },
             2: {
                 "name": "D1",
-                "description": "Buy the option at the price of <span class=\"price-amount\">£2</span> in part 1 with the price to excercise the option in part 2 being <span class=\"price-amount\">£8</span>.",
+                "description": "Buy the option at the price of <span class=\"price-amount\">£2</span> in part 1 with the price to exercise the option in part 2 being <span class=\"price-amount\">£8</span>.",
                 "price_t1": 2,
                 "price_t2": 8,
             },
@@ -785,7 +785,7 @@ class Survey(Page):
                             "value": (
                                 "Not recorded"
                                 if purchase_t2 is None
-                                else "<span class=\"badge-yes\">excercise the option</span>"
+                                else "<span class=\"badge-yes\">exercise the option</span>"
                                 if bool(purchase_t2)
                                 else "<span class=\"badge-no\">not exercise the option</span>"
                             ),
@@ -852,19 +852,10 @@ class Survey(Page):
     def before_next_page(player, timeout_happened):
         if player.survey_start:
             player.survey_rt = time.time() - player.survey_start
-
+            
 class SurveyReflection(Page):
     form_model = "player"
-
-    form_fields = [
-        "pilot_comments",
-        "strategy",
-#        "others_strategy",
-        "risk",
-        "time",
-        "complexity",
-        "risk_lottery2",
-    ]
+    form_fields = ["pilot_comments", "risk", "time", "complexity", "risk_lottery2"]
 
     @staticmethod
     def is_displayed(player: Player):

@@ -290,7 +290,7 @@ class Quiz(Page):
             player.q1_error = errors.get("q1", "")
             player.q2_error = errors.get("q2", "")
             player.q3_error = errors.get("q3", "")
-            return "Please correct the aswers"
+            return "Please correct the answers"
         else:
             player.q1_error = ""
             player.q2_error = ""
