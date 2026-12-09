@@ -98,8 +98,8 @@ class Player(BasePlayer):
 
     # survey questions:
     pilot_comments = models.StringField(blank=True)
-    strategy = models.StringField()
-    others_strategy = models.StringField()
+    #strategy = models.StringField()
+    #others_strategy = models.StringField()
 
     # time variables:
     decision_start = models.FloatField(blank=True)

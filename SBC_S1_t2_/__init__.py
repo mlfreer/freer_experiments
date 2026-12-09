@@ -95,8 +95,8 @@ class Player(BasePlayer):
 
     # survey questions:
     pilot_comments = models.StringField(blank=True)
-    strategy = models.StringField()
-    others_strategy = models.StringField()
+    #strategy = models.StringField()
+    #others_strategy = models.StringField()
 
     # preference parameters:
     risk = models.IntegerField()
@@ -852,10 +852,14 @@ class Survey(Page):
     def before_next_page(player, timeout_happened):
         if player.survey_start:
             player.survey_rt = time.time() - player.survey_start
-            
+
 class SurveyReflection(Page):
     form_model = "player"
-    form_fields = ["pilot_comments", "risk", "time", "complexity", "risk_lottery2"]
+    form_fields = [
+        "pilot_comments",
+        "risk", "time",
+        "complexity",
+        "risk_lottery2"]
 
     @staticmethod
     def is_displayed(player: Player):
