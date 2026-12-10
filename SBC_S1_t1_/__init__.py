@@ -373,8 +373,8 @@ class RevisionPage(Page):
             past.append(
                 dict(
                     round=r,
-                    price_t1=p.price_t1,
-                    price_t2=p.price_t2,
+                    price_t1=f"{p.price_t1:g}",
+                    price_t2=f"{p.price_t2:g}",
                     purchase=p.purchase,
                     revised_purchase=p.revised_purchase,
                     payment_prob=p.session.config["selected_for_payment"],

@@ -415,7 +415,7 @@
                                 >
                                 that can be as high as
                                 <strong
-                                    >&pound;{{ session.config.max_pay }}</strong
+                                    >&pound;{% if participant.treatment > 1 %}24{% else %}{{ session.config.max_pay }}{% endif %}</strong
                                 >. This bonus payment depends on your choices
                                 and chance.
                             </p>
@@ -780,7 +780,7 @@
                                             Lottery 1's outcome (&pound;{{
                                             session.config.A_BAR }} or &pound;{{
                                             participant.x_draw }}). For each
-                                            combination of lottery price and
+                                            combination of purchase price and
                                             refund amount, you can then either
                                             <strong>keep</strong> your lottery
                                             ticket or
@@ -1163,9 +1163,7 @@
                                             </div>
                                             <div class="stat-chip">
                                                 <span class="stat-num"
-                                                    >&pound;0 &ndash; &pound;{{
-                                                    session.config.max_pay
-                                                    }}</span
+                                                    >&pound;0 &ndash; &pound;{% if participant.treatment > 1 %}24{% else %}{{ session.config.max_pay }}{% endif %}</span
                                                 >
                                                 Range of bonus payment
                                             </div>
@@ -1381,27 +1379,17 @@
                                         </p>
                                         {% if participant.treatment > 1 %}
                                         <p>
-                                            For {{implement_decision}}% of the
-                                            selected participants, their
-                                            decisions will be implemented
-                                            exactly as they decided. For the
-                                            remaining {{overwrite_decision}}%,
-                                            their decisions will be treated as
-                                            if they had purchased {% if
-                                            participant.treatment == 2 %} the
-                                            option to buy {% endif %} the
-                                            lottery ticket. {% if
-                                            participant.treatment == 2 or
-                                            participant.treatment == 3 %}Because
-                                            it may be that the computer selects
-                                            you for a purchase,
-                                            <strong
-                                                >all participants will make
-                                                decisions today</strong
-                                            >
-                                            and everyone's choices may
-                                            potentially involve receiving a
-                                            lottery ticket. {% endif %}
+                                            For {{implement_decision}}% of the selected participants, their
+                                            decisions will be implemented exactly as they decided. For the
+                                            remaining {{overwrite_decision}}%, their decisions will be treated as
+                                            if they had purchased {% if participant.treatment == 2 %}the option to buy {% endif %}the lottery ticket.
+                                            For this reason,
+                                            <strong>today you will decide for every combination</strong>
+                                            {% if participant.treatment == 2 %}
+                                            whether to purchase the lottery ticket, including combinations for which you did not buy the option in Part 1.
+                                            {% else %}
+                                            whether to keep or return the lottery ticket, including combinations for which you did not purchase the lottery ticket in Part 1.
+                                            {% endif %}
                                         </p>
                                         {% endif %}
                                         <p>

@@ -544,8 +544,8 @@ class RevisionPage(Page):
             past.append(
                 dict(
                     round=r,
-                    price_t1=p.price_t1,
-                    price_t2=p.price_t2,
+                    price_t1=f"{p.price_t1:g}",
+                    price_t2=f"{p.price_t2:g}",
                     purchase_t2=p.purchase_t2,
                     revised_purchase_t2=p.revised_purchase_t2,
                     payment_prob=p.session.config["selected_for_payment"],
@@ -589,9 +589,9 @@ class Results(Page):
 
         return dict(
             selected_round=player.selected_round,
-            payoff=player.field_maybe_none("earnings"),
-            price_t1=selected_player.price_t1,
-            price_t2=selected_player.price_t2,
+            payoff=f"{player.earnings:g}",
+            price_t1=f"{selected_player.price_t1:g}",
+            price_t2=f"{selected_player.price_t2:g}",
             purchase_t1=selected_player.field_maybe_none("purchase_t1"),
             purchase_t2=selected_player.field_maybe_none("revised_purchase_t2"),
             random_draw_1=selected_player.field_maybe_none("random_draw_1"),
@@ -868,8 +868,8 @@ class SurveyReflection(Page):
     @staticmethod
     def vars_for_template(player: Player):
 
-        risk_lottery2_options = [i / 2 for i in range(17)]
-
+        risk_lottery2_options = [f"{i / 2:g}" for i in range(17)]
+        
         if player.field_maybe_none("comments_start") is None:
             player.survey_start = time.time()
 

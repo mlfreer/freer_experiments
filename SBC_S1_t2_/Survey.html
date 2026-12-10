@@ -551,7 +551,7 @@
                 <div class="numbered-questions">
                     <div class="numeric-row-block">
                         <div class="numeric-question-text">
-                            <strong>1.</strong> Imagine that yesterday, you have
+                            <strong>1.</strong> Imagine that yesterday you 
                             bought a ticket for next week's National Lottery
                             draw. The ticket cost £2.50 and the typical top
                             prize is £100,000. Now, a colleague at work offers
@@ -626,7 +626,7 @@
 
                 <!-- ═══ SECTION: CONTRACT CONFIDENCE ═══ -->
                 <div class="numeric-question-text" style="margin-bottom: 14px;">
-                    <strong>4.</strong> Recall the decision you made in round {{ contract_round }}.
+                <strong>4.</strong> {% if treatment > 1 %}Recall your two decisions for the following combination.{% else %}Recall your decision for the following purchase price.{% endif %}
                 </div>
 
                 <div class="decision-block">
@@ -635,7 +635,6 @@
 
                         <div class="decision-row">
                             <div class="decision-row-left">
-                                <span class="part-pill">Round {{ contract_round }}</span>
                                 <span>
                                     {{ contract_description }}
                                 </span>
@@ -645,8 +644,7 @@
                         {% for choice in contract_choices %}
                             <div class="decision-row">
                                 <span class="part-pill">{{ choice.label }}</span>
-                                <span class="decision-text">You decided to </span>
-                                {{ choice.value }}
+                                <span class="decision-text">You decided to </span>                                {{ choice.value }}
                             </div>
                         {% endfor %}
 
